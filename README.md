@@ -5,26 +5,44 @@ This project produces the figures appearing on the above-mentioned article. More
 - Multi-layer Green functions
 - Magnetoelastic coupling
 - Phase transition analysis
-- Figure reproduction (Fig2, Fig3)
+- Figure reproduction (Fig1b, Fig2, Fig3b)
 
-## Dependencies
+There are two implementations: the C++ code (this section) and a [Python port](#python-version) in `python/`.
 
-- CMake
-- Eigen
-- OpenCV
-- Python (for matplotlib-cpp, optional)
+## Dependencies (C++)
 
-## Run
-./unconventional_figures
+- CMake >= 3.16 and a C++17 compiler
+- [Eigen 3](https://eigen.tuxfamily.org)
+- [OpenCV](https://opencv.org)
+- [Boost](https://www.boost.org) (header-only; Bessel functions from `boost/math`)
+- Python 3 with `numpy` and `matplotlib` (required: `matplotlib-cpp` draws Fig. 2 and Fig. 3b)
+
+On macOS with Homebrew:
+
+```bash
+brew install cmake eigen opencv boost
+```
+
+If CMake picks the wrong Python (e.g. one without NumPy/matplotlib), pass it explicitly with
+`-DPython3_EXECUTABLE=/path/to/python3`.
 
 ## Build
+
 ```bash
-mkdir build
-cd build
-cmake ..
-cmake --build
+cmake -S . -B build
+cmake --build build
+```
 
+## Run
 
+Run from the directory where you want the images to be written:
+
+```bash
+./build/unconventional_figures
+```
+
+This writes `Fig1b.png`, `Fig2.png` and `Fig3b.png` to the current directory
+(plus a temporary `.__tmp_panel.png` used while assembling Fig. 2).
 
 ## Python version
 
